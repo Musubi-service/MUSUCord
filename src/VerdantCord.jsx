@@ -6,7 +6,7 @@ import {
 } from "firebase/firestore";
 import { updateProfile } from "firebase/auth";
 import {
-  Home, Search, Bell, Mail, Bookmark, User, AudioLines, LogOut, TrainFront,
+  Home, Search, Bell, Mail, Bookmark, User, AudioLines, LogOut, MessagesSquare,
   ImagePlus, BarChart3, X, Heart, Repeat2, MessageCircle, Share, BadgeCheck,
   ArrowLeft, MoreHorizontal, Trash2, Send, Check, CalendarDays, Feather, Camera,
 } from "lucide-react";
@@ -14,7 +14,7 @@ import {
   db, auth, loginWithGoogle, registerWithEmail, loginWithEmail, logout, watchAuth,
 } from "./firebase.js";
 
-// MUSUCord — 鉄道ファンのX風SNS
+// MUSUCord — みんなの雑談SNS
 // データ: users / posts / notifications / dmConversations / dmMessages
 // 旧Discord用コレクション（servers/channels/messages等）は読まない・消さない。
 
@@ -237,7 +237,7 @@ function LoginScreen() {
     <div className="min-h-full bg-black text-white flex flex-col lg:flex-row">
       <div className="flex-1 flex items-center justify-center py-10 lg:py-0">
         <div className="flex flex-col items-center gap-3">
-          <TrainFront className="w-24 h-24 lg:w-72 lg:h-72 text-emerald-400" strokeWidth={1.2} />
+          <MessagesSquare className="w-24 h-24 lg:w-72 lg:h-72 text-emerald-400" strokeWidth={1.2} />
           <p className="text-zinc-400 text-sm">みんなの雑談SNS</p>
         </div>
       </div>
@@ -765,7 +765,7 @@ export default function App() {
   );
 
   if (user === undefined) {
-    return <div className="min-h-full bg-black flex items-center justify-center"><TrainFront className="w-14 h-14 text-emerald-400 animate-pulse" /></div>;
+    return <div className="min-h-full bg-black flex items-center justify-center"><MessagesSquare className="w-14 h-14 text-emerald-400 animate-pulse" /></div>;
   }
   if (!user) return <LoginScreen />;
   const myProfile = profile || { id: user.uid, displayName: user.displayName || "名無し", handle: "railfan", photoURL: user.photoURL || "" };
@@ -836,7 +836,7 @@ export default function App() {
         </div>
         {homePosts.length === 0
           ? <Empty title={homeTab === "following" ? "まだ投稿がありません" : "タイムラインはまだ空です"}
-              sub={homeTab === "following" ? "気になる鉄道ファンをフォローすると、ここに投稿が表示されます。" : "最初の投稿をして、MUSUCordを出発させよう。" } />
+              sub={homeTab === "following" ? "気になる人をフォローすると、ここに投稿が表示されます。" : "最初の投稿をして、MUSUCordを始めよう。" } />
           : homePosts.map((p) => renderPost(p))}
       </>
     );
@@ -855,7 +855,7 @@ export default function App() {
         {!q && (
           <>
             <h3 className="font-extrabold text-xl px-4 pt-4 pb-2">トレンド</h3>
-            {trends.length === 0 && <Empty title="トレンドはまだありません" sub="#鉄道 のようなハッシュタグ付き投稿が増えると表示されます。" />}
+            {trends.length === 0 && <Empty title="トレンドはまだありません" sub="#雑談 のようなハッシュタグ付き投稿が増えると表示されます。" />}
             {trends.map(([tag, n]) => (
               <button key={tag} onClick={() => setSearchQ(tag)} className="w-full text-left px-4 py-3 hover:bg-white/[0.03]">
                 <div className="text-zinc-500 text-[13px]">トレンド</div>
@@ -977,7 +977,7 @@ export default function App() {
         <header className="hidden sm:flex flex-col w-[72px] lg:w-[275px] shrink-0 h-screen sticky top-0 px-2 lg:px-4 py-1">
           <button onClick={() => setView({ type: "home" })} aria-label="MUSUCordホーム"
             className="w-12 h-12 rounded-full flex items-center justify-center hover:bg-emerald-500/10 self-center lg:self-start">
-            <TrainFront className="w-8 h-8 text-emerald-400" />
+            <MessagesSquare className="w-8 h-8 text-emerald-400" />
           </button>
           <nav className="mt-1 space-y-0.5">
             {navItems.map((item) => {
@@ -1028,7 +1028,7 @@ export default function App() {
           {/* スマホ用トップバー */}
           <div className="sm:hidden sticky top-0 z-30 bg-black/65 backdrop-blur-md flex items-center justify-between px-4 h-[53px] border-b border-zinc-800">
             <button onClick={() => setDrawerOpen(true)} aria-label="メニューを開く"><Avatar user={myProfile} size="w-8 h-8" text="text-sm" /></button>
-            <TrainFront className="w-7 h-7 text-emerald-400" />
+            <MessagesSquare className="w-7 h-7 text-emerald-400" />
             <button onClick={() => setView({ type: "spaces" })} aria-label="スペース" className="p-2"><AudioLines className="w-6 h-6" /></button>
           </div>
           {error && (
@@ -1053,7 +1053,7 @@ export default function App() {
             {trends.length === 0 && <p className="px-4 pb-4 text-zinc-500 text-sm">ハッシュタグ付きの投稿が増えると、ここにトレンドが表示されます。</p>}
             {trends.map(([tag, n]) => (
               <button key={tag} onClick={() => goSearch(tag)} className="w-full text-left px-4 py-2.5 hover:bg-white/[0.03]">
-                <div className="text-zinc-500 text-[13px]">鉄道 · トレンド</div>
+                <div className="text-zinc-500 text-[13px]">雑談 · トレンド</div>
                 <div className="font-bold">{tag}</div>
                 <div className="text-zinc-500 text-[13px]">{n}件のポスト</div>
               </button>
@@ -1068,7 +1068,7 @@ export default function App() {
             ))}
             <div className="pb-2" />
           </section>
-          <p className="text-zinc-600 text-[13px] px-2">MUSUCord — 鉄道ファンのSNS</p>
+          <p className="text-zinc-600 text-[13px] px-2">MUSUCord — みんなの雑談SNS</p>
         </aside>
       </div>
 
@@ -1503,13 +1503,13 @@ function SpacesView({ me, profile, users, tick, onOpenProfile, setError }) {
   }, [me.uid]);
   return (
     <>
-      <Header title="スペース" sub="鉄道サウンドボード" />
+      <Header title="スペース" sub="サウンドボード" />
       <div className="px-4 py-5">
         <div className="rounded-3xl bg-gradient-to-br from-emerald-800 via-emerald-900 to-black border border-emerald-800 p-5">
           <div className="flex items-center gap-2 text-emerald-300 font-bold">
             <AudioLines className="w-5 h-5" /> MUSUCordスペース
           </div>
-          <h3 className="text-2xl font-extrabold mt-2">鉄道の音で集まろう</h3>
+          <h3 className="text-2xl font-extrabold mt-2">音で集まろう</h3>
           <p className="text-zinc-300 text-sm mt-2 leading-relaxed">
             発車メロディやジョイント音を鳴らして楽しむ場所です。
             実際の音声通話ではありません。音は自分の端末だけで再生されます。
@@ -1538,7 +1538,7 @@ function SpacesView({ me, profile, users, tick, onOpenProfile, setError }) {
             </div>
           )}
 
-        <h3 className="font-extrabold text-lg mt-8 mb-3">鉄道サウンドボード</h3>
+        <h3 className="font-extrabold text-lg mt-8 mb-3">サウンドボード</h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {SOUNDS.map((s) => (
             <button key={s.id} onClick={() => { try { s.play(); } catch { setError("音を再生できませんでした。ブラウザの設定を確認してください。"); } }}
