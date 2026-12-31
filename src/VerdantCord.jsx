@@ -14,7 +14,7 @@ import {
   db, auth, loginWithGoogle, registerWithEmail, loginWithEmail, logout, watchAuth,
 } from "./firebase.js";
 
-// RailCord — 鉄道ファンのX風SNS
+// MUSUCord — 鉄道ファンのX風SNS
 // データ: users / posts / notifications / dmConversations / dmMessages
 // 旧Discord用コレクション（servers/channels/messages等）は読まない・消さない。
 
@@ -238,12 +238,12 @@ function LoginScreen() {
       <div className="flex-1 flex items-center justify-center py-10 lg:py-0">
         <div className="flex flex-col items-center gap-3">
           <TrainFront className="w-24 h-24 lg:w-72 lg:h-72 text-emerald-400" strokeWidth={1.2} />
-          <p className="text-zinc-400 text-sm">鉄道ファンのためのSNS</p>
+          <p className="text-zinc-400 text-sm">みんなの雑談SNS</p>
         </div>
       </div>
       <div className="flex-1 flex items-center justify-center px-6 pb-12 lg:pb-0">
         <div className="w-full max-w-[400px]">
-          <h1 className="text-4xl lg:text-6xl font-extrabold tracking-tight">すべての鉄道が、ここに。</h1>
+          <h1 className="text-4xl lg:text-6xl font-extrabold tracking-tight">みんなの話が、ここに。</h1>
           <p className="text-2xl font-bold mt-8 mb-5">今すぐ参加しよう。</p>
           <button disabled={busy} onClick={() => run(loginWithGoogle)}
             className="w-full bg-white text-black font-bold rounded-full py-2.5 hover:bg-zinc-200 disabled:opacity-50">
@@ -721,7 +721,7 @@ export default function App() {
     const url = window.location.href.split("#")[0];
     const text = `${post.text || ""}\n${url}`;
     try {
-      if (navigator.share) { await navigator.share({ text: post.text || "RailCord", url }); return; }
+      if (navigator.share) { await navigator.share({ text: post.text || "MUSUCord", url }); return; }
       await navigator.clipboard.writeText(text);
       setToast("投稿をコピーしました");
     } catch { /* 共有キャンセル等は無視 */ }
@@ -836,7 +836,7 @@ export default function App() {
         </div>
         {homePosts.length === 0
           ? <Empty title={homeTab === "following" ? "まだ投稿がありません" : "タイムラインはまだ空です"}
-              sub={homeTab === "following" ? "気になる鉄道ファンをフォローすると、ここに投稿が表示されます。" : "最初の投稿をして、RailCordを出発させよう。" } />
+              sub={homeTab === "following" ? "気になる鉄道ファンをフォローすると、ここに投稿が表示されます。" : "最初の投稿をして、MUSUCordを出発させよう。" } />
           : homePosts.map((p) => renderPost(p))}
       </>
     );
@@ -975,7 +975,7 @@ export default function App() {
       <div className="mx-auto max-w-[1265px] flex justify-center">
         {/* 左ナビ */}
         <header className="hidden sm:flex flex-col w-[72px] lg:w-[275px] shrink-0 h-screen sticky top-0 px-2 lg:px-4 py-1">
-          <button onClick={() => setView({ type: "home" })} aria-label="RailCordホーム"
+          <button onClick={() => setView({ type: "home" })} aria-label="MUSUCordホーム"
             className="w-12 h-12 rounded-full flex items-center justify-center hover:bg-emerald-500/10 self-center lg:self-start">
             <TrainFront className="w-8 h-8 text-emerald-400" />
           </button>
@@ -1068,7 +1068,7 @@ export default function App() {
             ))}
             <div className="pb-2" />
           </section>
-          <p className="text-zinc-600 text-[13px] px-2">RailCord — 鉄道ファンのSNS</p>
+          <p className="text-zinc-600 text-[13px] px-2">MUSUCord — 鉄道ファンのSNS</p>
         </aside>
       </div>
 
@@ -1216,7 +1216,7 @@ function ProfileView({ uid, me, profile, users, usersById, posts, renderPost, on
         {target.bio && <p className="mt-3 whitespace-pre-wrap break-words">{target.bio}</p>}
         <div className="flex items-center gap-1.5 text-zinc-500 text-sm mt-3">
           <CalendarDays className="w-4 h-4" />
-          <span>{fmtDate(target.createdAt) ? `${fmtDate(target.createdAt)}からRailCordを利用しています` : "RailCordを利用しています"}</span>
+          <span>{fmtDate(target.createdAt) ? `${fmtDate(target.createdAt)}からMUSUCordを利用しています` : "MUSUCordを利用しています"}</span>
         </div>
         <div className="flex gap-5 mt-3 text-sm">
           <span><strong>{target.following?.length || 0}</strong> <span className="text-zinc-500">フォロー中</span></span>
@@ -1507,7 +1507,7 @@ function SpacesView({ me, profile, users, tick, onOpenProfile, setError }) {
       <div className="px-4 py-5">
         <div className="rounded-3xl bg-gradient-to-br from-emerald-800 via-emerald-900 to-black border border-emerald-800 p-5">
           <div className="flex items-center gap-2 text-emerald-300 font-bold">
-            <AudioLines className="w-5 h-5" /> RailCordスペース
+            <AudioLines className="w-5 h-5" /> MUSUCordスペース
           </div>
           <h3 className="text-2xl font-extrabold mt-2">鉄道の音で集まろう</h3>
           <p className="text-zinc-300 text-sm mt-2 leading-relaxed">
